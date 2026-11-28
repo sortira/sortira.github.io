@@ -196,11 +196,11 @@ h1 {
     text-align: right;
 }
 
-.dir a + a {
+.dir a+a {
     margin-left: .15em;
 }
 
-.dir a + a::before {
+.dir a+a::before {
     content: "/";
     display: inline-block;
     margin-right: .3em;
@@ -445,7 +445,7 @@ h3 {
     color: var(--ink-faint);
 }
 
-.refs a + a {
+.refs a+a {
     margin-left: .7em;
 }
 
@@ -461,7 +461,7 @@ h3 {
 
 /* tracks stretch to fill the page; the text inside keeps a sane measure */
 
-.cols > div {
+.cols>div {
     max-width: 34em;
 }
 
@@ -715,4 +715,26 @@ footer {
     .top {
         grid-template-columns: minmax(0, 1fr);
     }
+}
+
+.org-list {
+    margin: .15em 0 0;
+    padding-left: 1.05em;
+    font-size: .82em;
+    line-height: 1.45;
+    list-style: square;
+}
+
+.org-list li {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.org-list li span {
+    color: var(--ink-soft);
+}
+
+.org-list li::marker {
+    color: var(--ink-faint);
 }

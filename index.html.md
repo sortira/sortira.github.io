@@ -4,8 +4,11 @@ Hi, I am Aritro, a CS/IT undergrad at IIEST Shibpur, and go by *sortira* on most
 
 ## At a glance
 
-- **Now**: research intern, SPARC Labs, IISc Bangalore. Harnesses that discover and fix cybersecurity vulnerabilities.
-- **Before**: AI4Bharat, IIT Madras (interpretability research) and Sarvam AI (ML evaluation and production pipelines).
+- **Now**: Exploring distributed systems, database internals and concurrency.
+- **Before**:
+  - Sarvam AI (ML evaluation & production pipelines)
+  - AI4Bharat (interpretability & multilingual vision-language models)
+  - SPARC Labs (cybersecurity vulnerability research)
 - **Interests**: AI research (interpretability, RL, model internals) and core systems — distributed systems, database internals, concurrency.
 - **School**: B.Tech in Information Technology, IIEST Shibpur. CGPA 9.15/10.
 
@@ -13,9 +16,14 @@ Links: [résumé](https://aritro.is-a.dev/resume.pdf) · [blog](https://silicogn
 
 ## Experience
 
-### Research Intern, [SPARC Labs](https://www.sparc-labs.in/), IISc Bangalore (sep 2026 to present)
+### AI Engineer Intern, [Sarvam AI](https://www.sarvam.ai/), media & dubbing (4 months, aug 2025 to dec 2025)
 
-Building harnesses that automatically discover and fix cybersecurity vulnerabilities. Just started; writeups to follow.
+- Worked on the production dubbing pipeline behind the Mann Ki Baat podcast, dubbed across 20+ Indian languages for over 20 crore regular listeners.
+- Built an automated evaluation framework for an NVIDIA lip-sync model; the pipeline caught and resolved a bug causing ~500% variance in output video file sizes.
+- Redesigned the production dubbing pipeline, replacing brittle hard-coded prompt harnesses with modular YAML instruction blocks that let the model's chain-of-thought infer context. Translation quality went up, and I picked the final configuration by A/B test.
+- [Pipeline in production (video)](https://www.youtube.com/watch?v=KNEJcCtoE4M)
+
+*Stack: Python, YAML, data pipelines, LLM APIs, A/B testing, Git.*
 
 ### Research Intern, [AI4Bharat](https://ai4bharat.iitm.ac.in/), IIT Madras (7 months, mar 2026 to sep 2026)
 
@@ -26,14 +34,9 @@ Building harnesses that automatically discover and fix cybersecurity vulnerabili
 
 *Stack: Python, PyTorch, Hugging Face, CUDA, mixed precision, Linux.*
 
-### AI Engineer Intern, [Sarvam AI](https://www.sarvam.ai/), media & dubbing (4 months, aug 2025 to dec 2025)
+### Research Intern, [SPARC Labs](https://www.sparc-labs.in/), IISc Bangalore (aug 2026 to sep 2026)
 
-- Worked on the production dubbing pipeline behind the Mann Ki Baat podcast, dubbed across 20+ Indian languages for over 20 crore regular listeners.
-- Built an automated evaluation framework for an NVIDIA lip-sync model; the pipeline caught and resolved a bug causing ~500% variance in output video file sizes.
-- Redesigned the production dubbing pipeline, replacing brittle hard-coded prompt harnesses with modular YAML instruction blocks that let the model's chain-of-thought infer context. Translation quality went up, and I picked the final configuration by A/B test.
-- [Pipeline in production (video)](https://www.youtube.com/watch?v=KNEJcCtoE4M)
-
-*Stack: Python, YAML, data pipelines, LLM APIs, A/B testing, Git.*
+Built harnesses that automatically discover and fix cybersecurity vulnerabilities.
 
 ## Selected work
 
