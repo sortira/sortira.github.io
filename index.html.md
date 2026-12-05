@@ -34,7 +34,7 @@ Links: [résumé](https://aritro.is-a.dev/resume.pdf) · [blog](https://silicogn
 
 *Stack: Python, PyTorch, Hugging Face, CUDA, mixed precision, Linux.*
 
-### Research Intern, [SPARC Labs](https://www.sparc-labs.in/), IISc Bangalore (aug 2026 to sep 2026)
+### Research Intern, [SPARC Labs](https://www.sparc-labs.in/), IISc Bangalore (1 month, sep 2026)
 
 Built harnesses that automatically discover and fix cybersecurity vulnerabilities.
 
@@ -64,7 +64,7 @@ Built a modular Python engine that generates alpona (Bengali folk art) through f
 
 [silicognition.is-a.dev](https://silicognition.is-a.dev/): longer writeups on solo projects, and notes from taking things apart.
 
-## Education, awards & teaching
+## Education, awards & positions of responsibility
 
 **Education**
 
@@ -77,9 +77,10 @@ Built a modular Python engine that generates alpona (Bengali folk art) through f
 - 1st at Brain Dead ML Hackathon, Revelation 2025 (~200 teams)
 - 1st at the Prof. Brahma Prakash Memorial Paper Presentation, IGCAR Kalpakkam, 2023 (500+ applicants; paper on AI/ML in materials research)
 
-**Teaching**
+**Positions of responsibility**
 
-- AI/ML Co-Lead, Google Developer Groups on Campus, IIEST Shibpur. Ran sessions on deep learning and transformer architecture; mentored a junior into an internship.
+- **Secretary, CodeIIEST** (oct 2026 – present): directing club operations, competitive programming contests, bootcamps, and DSA/C++/systems mentoring for 50+ students.
+- **Lead Organizer, GDG on Campus: IIESTS Chapter** (oct 2026 – present): leading technical strategy, GenAI/ML workshops, hackathons, Study Jams, and first-principles mentoring for 50+ student developers.
 
 ***
 

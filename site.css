@@ -1,34 +1,25 @@
 /* ==========================================================================
    aritro.is-a.dev
-   montserrat for the words, jetbrains mono for the machinery.
-   almost-white paper, hard rules, blue underlined links, lowercase throughout.
-   full-bleed and left-aligned: no centred column, no dead margins.
-   red and green appear only where they mean something.
-   tokens | base | links | masthead | fold | sections | blocks | footer
+   plain, document-first layout inspired by swtch.com/~rsc/
+   white paper, black serif type, classic blue/purple underlined links,
+   no max-width constraints — always utilises the entire screen width.
    ========================================================================== */
 
-
-/* ---------------------------------------------------------------- tokens -- */
-
 :root {
-    --paper: #fcfcfa;
-    /* almost white, never white */
-    --ink: #101010;
-    --ink-soft: #4d4d4d;
-    --ink-faint: #767674;
-    --rule: #101010;
-    --rule-hair: #cdcdc6;
-    --link: #0b2fd4;
-    --good: #0a7526;
-    --bad: #ba1414;
-    --sans: "Montserrat", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
-    --edge: clamp(1.15rem, 2.6vw, 3rem);
+    --paper: #ffffff;
+    --ink: #000000;
+    --ink-soft: #333333;
+    --rule: #999999;
+    --rule-hair: #cccccc;
+    --link: #0000ee;
+    --visited: #551a8b;
+    --active: #ff0000;
+    --good: #006400;
+    --bad: #8b0000;
+    --serif: "Times New Roman", Times, Georgia, serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     color-scheme: light;
 }
-
-
-/* ------------------------------------------------------------------ base -- */
 
 * {
     box-sizing: border-box;
@@ -39,22 +30,16 @@ html {
     -webkit-text-size-adjust: 100%;
 }
 
-
-/* the page runs the full width of the window, flush left.
-   proper nouns stay capitalised in the markup for search engines,
-   screen readers and copy-paste; the display is lowercased here. */
-
 body {
+    width: 100%;
     max-width: none;
     margin: 0;
-    padding: 2.1em var(--edge) 3.5em;
+    padding: 1rem 1.25rem 2rem;
     background: var(--paper);
     color: var(--ink);
-    font-family: var(--sans);
+    font-family: var(--serif);
     font-size: 16px;
-    font-weight: 400;
-    line-height: 1.55;
-    text-transform: lowercase;
+    line-height: 1.45;
     overflow-wrap: break-word;
 }
 
@@ -65,27 +50,19 @@ select {
     color: inherit;
 }
 
-::selection {
-    background: var(--link);
-    color: var(--paper);
-}
-
 img {
     max-width: 100%;
     height: auto;
 }
 
 p {
-    margin: 0 0 .8em;
+    margin: 0 0 0.75em;
 }
 
 b,
 strong {
-    font-weight: 600;
+    font-weight: bold;
 }
-
-
-/* semantic colour, used sparingly and never for decoration */
 
 .good {
     color: var(--good);
@@ -95,33 +72,27 @@ strong {
     color: var(--bad);
 }
 
-
-/* small technical type: dates, labels, numbers, keys */
-
+code,
+pre,
 .num,
 .when,
-.label,
-.k,
-.kicker,
-.stamp,
-.dir {
+.stamp {
     font-family: var(--mono);
 }
-
 
 /* ----------------------------------------------------------------- links -- */
 
 a {
     color: var(--link);
     text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 2px;
 }
 
-a:hover {
-    background: var(--link);
-    color: var(--paper);
-    text-decoration-color: var(--paper);
+a:visited {
+    color: var(--visited);
+}
+
+a:active {
+    color: var(--active);
 }
 
 a:focus-visible {
@@ -131,361 +102,306 @@ a:focus-visible {
 
 .skip {
     position: absolute;
-    left: 1rem;
+    left: 0.75rem;
     top: -4rem;
     z-index: 9;
-    padding: .4em .8em;
-    background: var(--ink);
-    color: var(--paper);
-    font-size: .8em;
-    text-decoration: none;
+    padding: 0.3em 0.6em;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    font-size: 0.85em;
 }
 
 .skip:focus {
-    top: .75rem;
+    top: 0.75rem;
 }
-
 
 /* -------------------------------------------------------------- masthead -- */
 
-
-/* portrait | name | directory pushed to the far right edge */
-
 .masthead {
-    display: grid;
-    grid-template-columns: 104px minmax(0, 1fr) auto;
-    gap: 0 1.3em;
-    align-items: end;
-    padding-bottom: .8em;
-    border-bottom: 3px solid var(--rule);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--rule);
 }
 
 .portrait {
     display: block;
-    width: 104px;
-    height: 124px;
+    width: 96px;
+    height: 96px;
     object-fit: cover;
     object-position: center top;
-    border: 2px solid var(--rule);
+    border: 1px solid var(--rule);
+}
+
+.name {
+    flex: 1 1 auto;
+    min-width: 14rem;
 }
 
 h1 {
-    margin: 0 0 .12em;
-    font-size: 2.55em;
-    font-weight: 700;
-    line-height: .98;
-    letter-spacing: -.035em;
+    margin: 0 0 0.15em;
+    font-size: 2em;
+    font-weight: bold;
+    line-height: 1.15;
 }
 
 .ident {
     margin: 0;
-    font-family: var(--mono);
-    font-size: .72em;
-    letter-spacing: .01em;
+    font-size: 0.95em;
     color: var(--ink-soft);
 }
 
 .ident .sep {
-    color: var(--rule-hair);
+    color: var(--rule);
 }
 
 .dir {
     margin: 0;
-    font-size: .78em;
-    letter-spacing: -.02em;
-    text-align: right;
+    font-size: 0.95em;
+    flex-basis: 100%;
 }
 
-.dir a+a {
-    margin-left: .15em;
-}
-
-.dir a+a::before {
-    content: "/";
-    display: inline-block;
-    margin-right: .3em;
-    color: var(--rule-hair);
+.dir a + a::before {
+    content: " | ";
+    color: var(--rule);
     text-decoration: none;
+    display: inline-block;
+    margin: 0 0.25em;
 }
-
-
-/* an appendix page gets a kicker instead of a portrait */
 
 .masthead.plain {
-    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
 }
 
 .kicker {
-    margin: 0 0 .25em;
-    font-size: .7em;
-    letter-spacing: .24em;
-    color: var(--ink-faint);
+    margin: 0 0 0.2em;
+    font-size: 0.85em;
+    color: var(--ink-soft);
 }
-
 
 /* ------------------------------------------------------------------ fold -- */
 
-
-/* the lede reads at a sane measure; the facts fill the rest of the width */
-
 .top {
-    display: grid;
-    grid-template-columns: minmax(20em, 34em) minmax(26em, 1fr);
-    gap: 1.3em 3em;
-    align-items: start;
-    margin-top: 1.15em;
+    width: 100%;
+    margin-top: 1rem;
 }
 
 .lede {
-    max-width: 78ch;
-    margin: 0;
-    font-size: .95em;
+    width: 100%;
+    max-width: none;
+    margin: 0 0 0.9rem;
 }
 
 .lede p:last-child {
     margin-bottom: 0;
 }
 
-
-/* four cells carrying the whole profile at a glance */
-
 .facts {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    width: 100%;
     margin: 0;
-    padding: 0;
+    padding: 0.5rem 0;
     list-style: none;
-    border: 1px solid var(--rule);
-}
-
-.facts li {
-    padding: .6em .85em .65em;
-    border-right: 1px solid var(--rule-hair);
+    border-top: 1px solid var(--rule-hair);
     border-bottom: 1px solid var(--rule-hair);
 }
 
-.facts li:nth-child(2n) {
-    border-right: 0;
-}
-
-.facts li:nth-last-child(-n+2) {
-    border-bottom: 0;
-}
-
-
-/* the current post is marked, not decorated */
-
-.facts li.live {
-    border-left: 3px solid var(--good);
+.facts > li {
+    margin: 0.35rem 0;
+    line-height: 1.45;
 }
 
 .k {
-    display: block;
-    margin-bottom: .15em;
-    font-size: .66em;
-    letter-spacing: .2em;
-    color: var(--ink-faint);
+    font-weight: bold;
+    margin-right: 0.4em;
+}
+
+.k::after {
+    content: ":";
 }
 
 .v {
-    display: block;
-    font-size: .95em;
-    font-weight: 600;
-    line-height: 1.35;
-    letter-spacing: -.01em;
+    font-weight: normal;
 }
 
 .m {
-    display: block;
-    margin-top: .12em;
-    font-size: .8em;
-    line-height: 1.4;
     color: var(--ink-soft);
 }
 
+.m::before {
+    content: ", ";
+}
+
+.org-list {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.org-list li {
+    display: inline;
+}
+
+.org-list li + li::before {
+    content: "; ";
+}
+
+.org-list li span {
+    color: var(--ink-soft);
+}
 
 /* -------------------------------------------------------------- sections -- */
 
 section {
-    margin-top: 2.2em;
+    width: 100%;
+    margin-top: 1.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--rule);
 }
-
-
-/* the rule grows out of the heading and runs to the right edge of the page */
 
 h2 {
-    display: flex;
-    align-items: center;
-    gap: .6em;
-    margin: 0 0 .85em;
-    font-size: 1.02em;
-    font-weight: 700;
-    letter-spacing: -.02em;
-}
-
-h2::after {
-    content: "";
-    order: 1;
-    flex: 1 1 auto;
-    height: 2px;
-    background: var(--rule);
+    margin: 0 0 0.65rem;
+    font-size: 1.35em;
+    font-weight: bold;
 }
 
 h2 .num {
-    font-size: .68em;
-    font-weight: 400;
-    letter-spacing: .06em;
-    color: var(--ink-faint);
+    font-size: 0.8em;
+    font-weight: normal;
+    color: var(--ink-soft);
+    margin-right: 0.3em;
 }
 
 h2 .tail {
-    order: 2;
-    font-family: var(--mono);
-    font-size: .66em;
-    font-weight: 400;
-    color: var(--ink-faint);
+    font-size: 0.75em;
+    font-weight: normal;
+    color: var(--ink-soft);
+    margin-left: 0.4em;
+}
+
+h2 .tail::before {
+    content: "(";
+}
+
+h2 .tail::after {
+    content: ")";
 }
 
 h3 {
     margin: 0;
-    font-size: .98em;
-    font-weight: 600;
-    letter-spacing: -.01em;
+    font-size: 1.05em;
+    font-weight: bold;
 }
 
 .note {
-    margin: 1em 0 0;
-    font-size: .84em;
+    margin: 0.75rem 0 0;
+    font-size: 0.95em;
     color: var(--ink-soft);
 }
 
-
 /* --------------------------------------------------------------- entries -- */
 
-
-/* entries sit side by side and use the width, one hairline each */
-
 .entries {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(24em, 1fr));
-    gap: 1.3em 3em;
+    width: 100%;
+    display: block;
 }
 
 .entry {
-    padding-top: .65em;
-    border-top: 1px solid var(--rule-hair);
+    width: 100%;
+    margin-bottom: 1.15rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--rule-hair);
 }
 
-
-/* the newest role leads the section, full width and marked like the fold */
-
-.entry.lead {
-    margin-bottom: 1.3em;
-    padding-left: .85em;
-    border-left: 3px solid var(--good);
+.entry:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
 }
 
 .entry .work {
-    margin: 0;
-    font-size: .89em;
-    line-height: 1.5;
+    margin: 0.25rem 0 0;
 }
 
 .entry-head {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 0 .9em;
+    gap: 0.2rem 1rem;
 }
 
 .entry-head .when {
     margin-left: auto;
-    font-size: .7em;
+    font-size: 0.85em;
     color: var(--ink-soft);
-    white-space: nowrap;
 }
 
 .org {
-    margin: .05em 0 .45em;
-    font-size: .87em;
+    margin: 0.1rem 0 0.4rem;
     color: var(--ink-soft);
 }
 
 .entry ul {
-    margin: 0;
-    padding-left: 1.05em;
-    font-size: .89em;
-    list-style: square;
+    margin: 0.25rem 0 0.4rem;
+    padding-left: 1.5rem;
+    list-style: disc;
 }
 
 .entry li {
-    margin: .22em 0;
-    line-height: 1.5;
+    margin: 0.2rem 0;
 }
-
-.entry li::marker,
-.builds li::marker {
-    color: var(--ink-faint);
-}
-
-
-/* stack and references, one quiet line each */
 
 .stack,
 .refs {
-    margin: .5em 0 0;
-    font-size: .82em;
+    margin: 0.3rem 0 0;
+    font-size: 0.92em;
     color: var(--ink-soft);
 }
 
 .label {
-    margin-right: .5em;
-    font-size: .8em;
-    letter-spacing: .18em;
-    color: var(--ink-faint);
+    font-weight: bold;
+    color: var(--ink);
+    margin-right: 0.4em;
 }
 
-.refs a+a {
-    margin-left: .7em;
+.label::after {
+    content: ":";
 }
 
+.refs a + a {
+    margin-left: 0.75em;
+}
 
 /* --------------------------------------------------------------- columns -- */
 
 .cols {
+    width: 100%;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14em), 1fr));
-    gap: 1.2em 3em;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: 1rem 2rem;
 }
 
-
-/* tracks stretch to fill the page; the text inside keeps a sane measure */
-
-.cols>div {
-    max-width: 34em;
+.cols > div {
+    max-width: none;
 }
 
 .cols h3 {
-    margin-bottom: .4em;
-    padding-bottom: .2em;
+    margin-bottom: 0.35rem;
+    padding-bottom: 0.15rem;
     border-bottom: 1px solid var(--rule-hair);
-    font-family: var(--mono);
-    font-size: .68em;
-    font-weight: 400;
-    letter-spacing: .18em;
-    color: var(--ink-faint);
 }
 
 .cols ul {
     margin: 0;
-    padding: 0;
-    list-style: none;
-    font-size: .87em;
+    padding-left: 1.35rem;
+    list-style: disc;
 }
 
 .cols li {
-    margin: 0 0 .55em;
-    line-height: 1.45;
+    margin: 0 0 0.45rem;
 }
 
 .cols li:last-child {
@@ -494,206 +410,112 @@ h3 {
 
 .sub {
     display: block;
-    font-size: .88em;
+    font-size: 0.92em;
     color: var(--ink-soft);
 }
-
 
 /* ---------------------------------------------------------------- blocks -- */
 
-
-/* the writing link, marked with a heavy bar */
-
 .blockout {
-    padding-left: .9em;
-    border-left: 3px solid var(--rule);
+    width: 100%;
 }
 
 .blockout .url {
-    font-weight: 600;
+    font-weight: bold;
 }
 
 .blockout p {
-    margin: .1em 0 0;
-    font-size: .87em;
-    color: var(--ink-soft);
+    margin: 0.15rem 0 0;
 }
 
-
-/* builds flow into as many columns as the window allows */
-
 .builds {
+    width: 100%;
     margin: 0;
-    padding-left: 1.05em;
-    columns: 30em;
-    column-gap: 3em;
-    font-size: .88em;
-    list-style: square;
+    padding-left: 1.5rem;
+    list-style: disc;
 }
 
 .builds li {
-    margin: 0 0 .5em;
-    line-height: 1.5;
-    break-inside: avoid;
+    margin: 0 0 0.45rem;
 }
 
-
-/* the tooling table: label | run of terms, full width */
-
 .rows {
-    border-top: 1px solid var(--rule);
+    width: 100%;
+    border-top: 1px solid var(--rule-hair);
 }
 
 .rows .row {
     display: grid;
-    grid-template-columns: 11em minmax(0, 1fr);
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 0.25rem 1rem;
+    padding: 0.45rem 0;
     border-bottom: 1px solid var(--rule-hair);
-}
-
-.rows .row:last-child {
-    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
 }
 
 .rows h3 {
-    padding: .55em .8em .55em 0;
-    font-family: var(--mono);
-    font-size: .68em;
-    font-weight: 400;
-    letter-spacing: .13em;
-    color: var(--ink-faint);
+    font-size: 0.98em;
 }
 
 .rows .terms {
-    padding: .5em 0 .55em .85em;
-    border-left: 1px solid var(--rule-hair);
+    margin: 0;
 }
 
-
-/* runs of terms, split by mid dots */
-
 .terms {
-    font-size: .84em;
+    font-size: 0.95em;
     color: var(--ink-soft);
 }
 
 .terms span:not(:last-child)::after,
 .terms a:not(:last-child)::after {
     content: " · ";
+    color: var(--rule);
+    text-decoration: none;
     display: inline-block;
     white-space: pre;
-    color: var(--rule-hair);
-    text-decoration: none;
 }
-
-.terms a:hover::after {
-    background: var(--paper);
-}
-
 
 /* ---------------------------------------------------------------- footer -- */
 
-
-/* the say-hello line left, the stamp against the right edge */
-
 footer {
+    width: 100%;
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-end;
+    align-items: baseline;
     justify-content: space-between;
-    gap: .5em 3em;
-    margin-top: 2.5em;
-    padding-top: .85em;
-    border-top: 3px solid var(--rule);
+    gap: 0.5rem 2rem;
+    margin-top: 1.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--rule);
 }
 
 .colophon {
-    max-width: 64ch;
+    max-width: none;
     margin: 0;
-    font-size: .89em;
 }
 
 .stamp {
     margin: 0;
-    font-size: .7em;
-    text-align: right;
-    color: var(--ink-faint);
+    font-size: 0.85em;
+    color: var(--ink-soft);
 }
-
 
 /* ------------------------------------------------------------ responsive -- */
 
-
-/* the fold stacks before the two columns get cramped */
-
-@media (max-width: 900px) {
-    .top {
-        grid-template-columns: minmax(0, 1fr);
-    }
-    .lede {
-        max-width: 66ch;
-    }
-}
-
-@media (max-width: 1000px) {
-    .masthead {
-        grid-template-columns: 104px minmax(0, 1fr);
-    }
-    .dir {
-        grid-column: 1 / -1;
-        margin-top: .75em;
-        text-align: left;
-    }
-    .masthead.plain {
-        grid-template-columns: minmax(0, 1fr);
-    }
-    .stamp {
-        text-align: left;
-    }
-}
-
-@media (max-width: 620px) {
+@media (max-width: 640px) {
     body {
-        padding-top: 1.5em;
-        padding-bottom: 2.5em;
+        padding: 0.75rem 0.9rem 1.5rem;
     }
-    .masthead {
-        grid-template-columns: 78px minmax(0, 1fr);
-        gap: 0 1em;
-        align-items: start;
-    }
-    .portrait {
-        width: 78px;
-        height: 94px;
-    }
-    h1 {
-        font-size: 1.85em;
-    }
-    .facts {
-        grid-template-columns: minmax(0, 1fr);
-    }
-    .facts li {
-        border-right: 0;
-        border-bottom: 1px solid var(--rule-hair);
-    }
-    .facts li:last-child {
-        border-bottom: 0;
-    }
-    .rows .row {
-        grid-template-columns: minmax(0, 1fr);
-    }
-    .rows h3 {
-        padding-bottom: 0;
-    }
-    .rows .terms {
-        padding: 0 0 .55em;
-        border-left: 0;
-    }
+
     .entry-head .when {
         margin-left: 0;
         width: 100%;
     }
-}
 
+    .rows .row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
 
 /* ----------------------------------------------------------------- print -- */
 
@@ -702,39 +524,13 @@ footer {
         padding: 0;
         font-size: 10.5pt;
     }
-    a,
-    a:hover {
-        background: none;
-        color: #000;
+
+    a {
+        color: #000000;
     }
+
     .skip,
     .portrait {
         display: none;
     }
-    .masthead,
-    .top {
-        grid-template-columns: minmax(0, 1fr);
-    }
-}
-
-.org-list {
-    margin: .15em 0 0;
-    padding-left: 1.05em;
-    font-size: .82em;
-    line-height: 1.45;
-    list-style: square;
-}
-
-.org-list li {
-    margin: 0;
-    padding: 0;
-    border: 0;
-}
-
-.org-list li span {
-    color: var(--ink-soft);
-}
-
-.org-list li::marker {
-    color: var(--ink-faint);
 }
